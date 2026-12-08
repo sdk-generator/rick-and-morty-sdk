@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace RickAndMortySDK\Requests\Graphql;
+namespace RickAndMortySDK\DTOs\Graphql;
 
 final class Post extends \SDKGenerator\Runtime\DTO
 {
@@ -11,7 +11,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $query;
-    public \RickAndMortySDK\Requests\Graphql\Post\GraphqlVariablesRequest $variables;
+    public \RickAndMortySDK\DTOs\Graphql\Post\GraphqlVariablesDTO $variables;
 
     protected function assignMember(string $name, mixed $value): void
     {

@@ -12,7 +12,7 @@ final class Graphql extends \RickAndMortySDK\Client
         'responseType' => '\\RickAndMortySDK\\Responses\\Graphql\\Post',
         'serverUrl' => 'https://rickandmortyapi.com',
         'requestBody' => [
-            'type' => '\\RickAndMortySDK\\Requests\\Graphql\\Post',
+            'type' => '\\RickAndMortySDK\\DTOs\\Graphql\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -22,10 +22,10 @@ final class Graphql extends \RickAndMortySDK\Client
     /**
      * GraphQL
      */
-    public function post(\RickAndMortySDK\Requests\Graphql\Post $payload): \RickAndMortySDK\Responses\Graphql\Post
+    public function post(\RickAndMortySDK\DTOs\Graphql\Post $body): \RickAndMortySDK\Responses\Graphql\Post
     {
         /** @var \RickAndMortySDK\Responses\Graphql\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

@@ -10,8 +10,8 @@ final class Graphql extends \RickAndMortySDK\RickAndMortyAPISDK
     /**
      * GraphQL
      */
-    public static function post(\RickAndMortySDK\Requests\Graphql\Post $payload): \RickAndMortySDK\Responses\Graphql\Post
+    public static function post(\RickAndMortySDK\DTOs\Graphql\Post $body): \RickAndMortySDK\Responses\Graphql\Post
     {
-        return self::client()->resource(\RickAndMortySDK\Resources\Graphql::class)->post($payload);
+        return self::client()->resource(\RickAndMortySDK\Resources\Graphql::class)->post($body);
     }
 }

@@ -15,10 +15,10 @@ final class Location extends \RickAndMortySDK\Client
     /**
      * Get all locations
      */
-    public function get(?\RickAndMortySDK\GetParams\Location $params = null): \RickAndMortySDK\Responses\Location\Get
+    public function get(?\RickAndMortySDK\Params\Query\Location\Get $query = null): \RickAndMortySDK\Responses\Location\Get
     {
         /** @var \RickAndMortySDK\Responses\Location\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -45,7 +45,7 @@ final class Location extends \RickAndMortySDK\Client
     public function getByLocationId(\RickAndMortySDK\PathParams\Location\ByLocationId $identifier): \RickAndMortySDK\DTOs\OneOfLocationOrList
     {
         /** @var \RickAndMortySDK\DTOs\OneOfLocationOrList $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_LOCATION_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_LOCATION_ID), path: $identifier);
         return $result;
     }
 }

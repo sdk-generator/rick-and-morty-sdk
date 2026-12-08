@@ -7,47 +7,15 @@ namespace RickAndMortySDK\DTOs;
 final class OneOfEpisodeOrList extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\RickAndMortySDK\DTOs\Episode::class, \RickAndMortySDK\Collections\OneOfEpisodeOrListVariant2Array\ListVariant2Collection::class];
-    protected const array BRANCH_SCHEMAS = [
+    protected const array SELECTOR = [
         [
-            'kind' => 'reference',
-            'ref' => 'Episode',
-        ],
-        [
-            'kind' => 'array',
-            'items' => [
-                'kind' => 'reference',
-                'ref' => 'Episode',
+            'json' => [
+                'object',
             ],
         ],
-    ];
-    protected const array SCHEMA_DEFINITIONS = [
-        'Episode' => [
-            'kind' => 'object',
-            'properties' => [
-                'air_date' => [
-                    'kind' => 'string',
-                ],
-                'characters' => [
-                    'kind' => 'array',
-                    'items' => [
-                        'kind' => 'string',
-                    ],
-                ],
-                'created' => [
-                    'kind' => 'string',
-                ],
-                'episode' => [
-                    'kind' => 'string',
-                ],
-                'id' => [
-                    'kind' => 'integer',
-                ],
-                'name' => [
-                    'kind' => 'string',
-                ],
-                'url' => [
-                    'kind' => 'string',
-                ],
+        [
+            'json' => [
+                'array',
             ],
         ],
     ];
