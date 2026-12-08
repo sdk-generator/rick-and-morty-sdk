@@ -12,9 +12,9 @@ final class Character extends \RickAndMortySDK\RickAndMortyAPISDK
      *
      * [Character](https://rickandmortyapi.com/documentation/#character): used to get all the characters.
      */
-    public static function get(?\RickAndMortySDK\GetParams\Character $params = null): \RickAndMortySDK\Responses\Character\Get
+    public static function get(?\RickAndMortySDK\Params\Query\Character\Get $query = null): \RickAndMortySDK\Responses\Character\Get
     {
-        return self::client()->resource(\RickAndMortySDK\Resources\Character::class)->get($params);
+        return self::client()->resource(\RickAndMortySDK\Resources\Character::class)->get($query);
     }
 
     /** GET /character/{id} [operationId: getASingleCharacter] */
@@ -23,8 +23,8 @@ final class Character extends \RickAndMortySDK\RickAndMortyAPISDK
      *
      * [Character](https://rickandmortyapi.com/documentation/#character): used to get all the characters.
      */
-    public static function getById(\RickAndMortySDK\PathParams\Character\ById $identifier, ?\RickAndMortySDK\GetParams\Character\ById $params = null): \RickAndMortySDK\DTOs\OneOfCharacterOrList
+    public static function getById(\RickAndMortySDK\PathParams\Character\ById $identifier, ?\RickAndMortySDK\Params\Query\Character\ById\Get $query = null): \RickAndMortySDK\DTOs\OneOfCharacterOrList
     {
-        return self::client()->resource(\RickAndMortySDK\Resources\Character::class)->getById($identifier, $params);
+        return self::client()->resource(\RickAndMortySDK\Resources\Character::class)->getById($identifier, $query);
     }
 }

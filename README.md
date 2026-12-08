@@ -36,15 +36,13 @@ composer require sdk-generator/rick-and-morty-sdk
 <?php
 use RickAndMortySDK\Character;
 use RickAndMortySDK\Configuration;
-use RickAndMortySDK\GetParams\Character as CharacterFilter;
+use RickAndMortySDK\Params\Query\Character\Get as CharacterFilter;
 use RickAndMortySDK\PathParams\Character\ById;
 use RickAndMortySDK\RickAndMortyAPISDK;
 
 RickAndMortyAPISDK::configure(new Configuration());
 
-$filter = new CharacterFilter();
-$filter->name = 'rick';
-$filter->status = 'alive';
+$filter = new CharacterFilter(name: 'rick', status: 'alive');
 $page = Character::get($filter);
 echo $page->info->count, " living Ricks\n";
 foreach ($page->results as $character) {
@@ -92,7 +90,7 @@ try {
 
 - The API is free and rate limited: cache what you can.
 - A Postman collection shows examples, not a contract: fields are typed from the saved answers, and none is required.
-- Version `0.1.0` is a first release: the API of the SDK follows the source description, and a regenerated one can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 
 ## Documentation
 

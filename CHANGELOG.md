@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.3.0] — 2026-12-08
+
+Regenerated from the same API contract with sdk-generator 3.0.0 and requires `sdk-generator/sdk-runtime ^2.1.0`. Operations now take separate body, query, header and cookie arguments where the contract declares them. Review signatures and generated input classes when upgrading. The [input migration guide](https://github.com/sdk-generator/sdk-generator/blob/v3.0.0/docs/SEPARATE_INPUTS.md) lists the new locations and examples.
+
 ## [0.2.0] — 2026-12-04
 
 **Breaking: the runtime namespace is now `SDKGenerator\Runtime`** (it was `Dmorenof\SdkRuntime`). Requires `sdk-generator/sdk-runtime` `^2.0.0`. The SDK's own namespace (`RickAndMortySDK\`) and its classes are unchanged, so code that only uses them keeps working. Code that names runtime classes directly (for example `ApiException`, `Security\SecurityCredentials` or `Transport\RetryPolicy`) changes `Dmorenof\SdkRuntime\` to `SDKGenerator\Runtime\`. No behavior change. `src/` is the same code with the new runtime namespace. It was generated before sdk-generator 1.19.0, so regenerating it with sdk-generator 2.0.0 would also switch its unions to marks (the 1.19.0 change); that is left for a separate release.

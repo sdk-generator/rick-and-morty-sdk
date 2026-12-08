@@ -10,9 +10,9 @@ final class Location extends \RickAndMortySDK\RickAndMortyAPISDK
     /**
      * Get all locations
      */
-    public static function get(?\RickAndMortySDK\GetParams\Location $params = null): \RickAndMortySDK\Responses\Location\Get
+    public static function get(?\RickAndMortySDK\Params\Query\Location\Get $query = null): \RickAndMortySDK\Responses\Location\Get
     {
-        return self::client()->resource(\RickAndMortySDK\Resources\Location::class)->get($params);
+        return self::client()->resource(\RickAndMortySDK\Resources\Location::class)->get($query);
     }
 
     /** GET /location/{locationId} [operationId: getSingleLocation] */

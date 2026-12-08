@@ -6,15 +6,13 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use RickAndMortySDK\Character;
 use RickAndMortySDK\Configuration;
-use RickAndMortySDK\GetParams\Character as CharacterFilter;
+use RickAndMortySDK\Params\Query\Character\Get as CharacterFilter;
 use RickAndMortySDK\PathParams\Character\ById;
 use RickAndMortySDK\RickAndMortyAPISDK;
 
 RickAndMortyAPISDK::configure(new Configuration());
 
-$filter = new CharacterFilter();
-$filter->name = 'rick';
-$filter->status = 'alive';
+$filter = new CharacterFilter(name: 'rick', status: 'alive');
 $page = Character::get($filter);
 echo $page->info->count, " living Ricks\n";
 foreach ($page->results as $character) {

@@ -10,9 +10,9 @@ final class Episode extends \RickAndMortySDK\RickAndMortyAPISDK
     /**
      * Get all episodes
      */
-    public static function get(?\RickAndMortySDK\GetParams\Episode $params = null): \RickAndMortySDK\Responses\Episode\Get
+    public static function get(?\RickAndMortySDK\Params\Query\Episode\Get $query = null): \RickAndMortySDK\Responses\Episode\Get
     {
-        return self::client()->resource(\RickAndMortySDK\Resources\Episode::class)->get($params);
+        return self::client()->resource(\RickAndMortySDK\Resources\Episode::class)->get($query);
     }
 
     /** GET /episode/{episodeId} [operationId: getASingleEpisode] */

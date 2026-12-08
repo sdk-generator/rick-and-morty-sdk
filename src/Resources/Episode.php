@@ -15,10 +15,10 @@ final class Episode extends \RickAndMortySDK\Client
     /**
      * Get all episodes
      */
-    public function get(?\RickAndMortySDK\GetParams\Episode $params = null): \RickAndMortySDK\Responses\Episode\Get
+    public function get(?\RickAndMortySDK\Params\Query\Episode\Get $query = null): \RickAndMortySDK\Responses\Episode\Get
     {
         /** @var \RickAndMortySDK\Responses\Episode\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -45,7 +45,7 @@ final class Episode extends \RickAndMortySDK\Client
     public function getByEpisodeId(\RickAndMortySDK\PathParams\Episode\ByEpisodeId $identifier): \RickAndMortySDK\DTOs\OneOfEpisodeOrList
     {
         /** @var \RickAndMortySDK\DTOs\OneOfEpisodeOrList $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_EPISODE_ID), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_EPISODE_ID), path: $identifier);
         return $result;
     }
 }
