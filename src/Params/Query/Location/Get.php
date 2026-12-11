@@ -6,13 +6,7 @@ namespace RickAndMortySDK\Params\Query\Location;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'dimension' => 'dimension',
-            'name' => 'name',
-            'type' => 'type',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $dimension;
     public ?string $name;

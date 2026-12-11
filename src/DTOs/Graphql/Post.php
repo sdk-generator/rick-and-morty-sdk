@@ -11,7 +11,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     ];
 
     public string $query;
-    public \RickAndMortySDK\DTOs\Graphql\Post\GraphqlVariablesDTO $variables;
+    public \stdClass $variables;
 
     protected function assignMember(string $name, mixed $value): void
     {

@@ -7,7 +7,7 @@ namespace RickAndMortySDK\DTOs;
 final class Character extends \SDKGenerator\Runtime\DTO
 {
     public string $created;
-    public \RickAndMortySDK\Collections\StringCollection $episode;
+    public \TypedArray\StringArray $episode;
     public string $gender;
     public int $id;
     public string $image;
@@ -23,7 +23,7 @@ final class Character extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'created' => is_string($value) ? $this->created = $value : parent::assignMember($name, $value),
-            'episode' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->episode = new \RickAndMortySDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'episode' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->episode = $list : parent::assignMember($name, $value),
             'gender' => is_string($value) ? $this->gender = $value : parent::assignMember($name, $value),
             'id' => is_int($value) ? $this->id = $value : parent::assignMember($name, $value),
             'image' => is_string($value) ? $this->image = $value : parent::assignMember($name, $value),

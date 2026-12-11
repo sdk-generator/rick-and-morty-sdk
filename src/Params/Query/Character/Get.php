@@ -6,16 +6,7 @@ namespace RickAndMortySDK\Params\Query\Character;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'gender' => 'gender',
-            'name' => 'name',
-            'page' => 'page',
-            'species' => 'species',
-            'status' => 'status',
-            'type' => 'type',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $gender;
     public ?string $name;

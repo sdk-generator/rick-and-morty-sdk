@@ -6,7 +6,7 @@ namespace RickAndMortySDK\DTOs;
 
 final class OneOfCharacterOrList extends \SDKGenerator\Runtime\OneOf
 {
-    protected const array TYPES = [\RickAndMortySDK\DTOs\Character::class, \RickAndMortySDK\Collections\ListVariant2Collection::class];
+    protected const array TYPES = [\RickAndMortySDK\DTOs\Character::class, \RickAndMortySDK\Collections\CharacterArray::class];
     protected const array SELECTOR = [
         [
             'json' => [

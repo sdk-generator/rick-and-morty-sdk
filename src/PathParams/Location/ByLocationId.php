@@ -4,17 +4,10 @@ declare(strict_types=1);
 
 namespace RickAndMortySDK\PathParams\Location;
 
-final class ByLocationId extends \SDKGenerator\Runtime\DTO
+final class ByLocationId extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'locationId',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'locationId' => 'locationId',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -28,4 +21,13 @@ final class ByLocationId extends \SDKGenerator\Runtime\DTO
 
     /** @var list<int> */
     public array $locationId;
+
+    /**
+     * @param list<int> $locationId
+     */
+    public function __construct(array $locationId)
+    {
+        $this->locationId = $locationId;
+        $this->validateLevel('request');
+    }
 }

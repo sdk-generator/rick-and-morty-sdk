@@ -6,12 +6,7 @@ namespace RickAndMortySDK\Params\Query\Episode;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'episode' => 'episode',
-            'name' => 'name',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $episode;
     public ?string $name;
