@@ -19,6 +19,5 @@ foreach ($page->results as $character) {
     echo '- ', $character->name, ' (', $character->species, ")\n";
 }
 
-$ids = new ById();
-$ids->id = [1, 183];
+$ids = new ById(id: [1, 183]);
 echo json_encode(Character::getById($ids)), "\n";   // a character, or a list of them

@@ -7,13 +7,13 @@ namespace RickAndMortySDK\Responses\Episode;
 final class Get extends \SDKGenerator\Runtime\DTO
 {
     public \RickAndMortySDK\DTOs\Info $info;
-    public \RickAndMortySDK\Collections\OneOfEpisodeOrListVariant2Array\ListVariant2Collection $results;
+    public \RickAndMortySDK\Collections\EpisodeArray $results;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'info' => $value instanceof \stdClass ? $this->info = new \RickAndMortySDK\DTOs\Info($value) : parent::assignMember($name, $value),
-            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \RickAndMortySDK\Collections\OneOfEpisodeOrListVariant2Array\ListVariant2Collection(\SDKGenerator\Runtime\Hydrator::models($value, \RickAndMortySDK\DTOs\Episode::class)) : parent::assignMember($name, $value),
+            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \RickAndMortySDK\Collections\EpisodeArray(\SDKGenerator\Runtime\Hydrator::models($value, \RickAndMortySDK\DTOs\Episode::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

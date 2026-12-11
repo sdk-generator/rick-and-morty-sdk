@@ -4,17 +4,10 @@ declare(strict_types=1);
 
 namespace RickAndMortySDK\PathParams\Episode;
 
-final class ByEpisodeId extends \SDKGenerator\Runtime\DTO
+final class ByEpisodeId extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'episodeId',
-    ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'episodeId' => 'episodeId',
-        ],
-        'query' => [],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -28,4 +21,13 @@ final class ByEpisodeId extends \SDKGenerator\Runtime\DTO
 
     /** @var list<int> */
     public array $episodeId;
+
+    /**
+     * @param list<int> $episodeId
+     */
+    public function __construct(array $episodeId)
+    {
+        $this->episodeId = $episodeId;
+        $this->validateLevel('request');
+    }
 }
