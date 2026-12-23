@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace RickAndMortySDK\Collections;
 
-use \RickAndMortySDK\DTO\Location;
+use \RickAndMortySDK\DTOs\Location;
 use \TypedArray\TypedCollection;
 
 final class GetAllLocationsResponse200Results extends TypedCollection

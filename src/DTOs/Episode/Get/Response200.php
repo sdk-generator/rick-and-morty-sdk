@@ -1,12 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace RickAndMortySDK\DTO;
+namespace RickAndMortySDK\DTOs\Episode\Get;
 
 use \RickAndMortySDK\Collections\GetAllEpisodesResponse200Results;
+use \RickAndMortySDK\DTOs\Info;
 use \SDKRuntime\Models\DTO;
 
-final class GetAllEpisodesResponse200 extends DTO
+final class Response200 extends DTO
 {
     public Info $info;
 

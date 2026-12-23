@@ -1,17 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace RickAndMortySDK\DTO;
+namespace RickAndMortySDK\DTOs\Graphql\Post\Response200\Data\Characters;
 
 use \SDKRuntime\Models\DTO;
 
 final class Info extends DTO
 {
     public int $count;
-
-    public ?string $next;
-
-    public int $pages;
-
-    public ?string $prev;
 }

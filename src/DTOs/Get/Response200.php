@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace RickAndMortySDK\DTO;
+namespace RickAndMortySDK\DTOs\Get;
 
 use \SDKRuntime\Models\DTO;
 
-final class ResourcesResponse200 extends DTO
+final class Response200 extends DTO
 {
     public string $characters;
 

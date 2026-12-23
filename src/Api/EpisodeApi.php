@@ -6,7 +6,8 @@ namespace RickAndMortySDK\Api;
 use \UnexpectedValueException;
 use \RickAndMortySDK\RickAndMortySDK;
 use \RickAndMortySDK\Collections\GetASingleEpisodeResponse200List;
-use \RickAndMortySDK\DTO\{Episode, GetAllEpisodesResponse200};
+use \RickAndMortySDK\DTOs\Episode;
+use \RickAndMortySDK\DTOs\Episode\Get\Response200;
 use \RickAndMortySDK\Path\EpisodeIdPath;
 use \RickAndMortySDK\Query\GetAllEpisodesQuery;
 use \SDKClient\Methods;
@@ -17,13 +18,13 @@ final class EpisodeApi extends RickAndMortySDK
     public static function get(
         ?GetAllEpisodesQuery $query = null,
         ?Connector $connector = null,
-    ): GetAllEpisodesResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/episode',
             query: $query,
             auth: [],
-            responses: [200 => GetAllEpisodesResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

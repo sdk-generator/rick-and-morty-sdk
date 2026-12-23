@@ -11,6 +11,10 @@ Every character, location and episode of the [Rick and Morty API](https://rickan
 
 > Unofficial. Not affiliated with, endorsed by or supported by the Rick and Morty API, its authors or the owners of Rick and Morty. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+Import [`Post`](docs/OPERATIONS.md#dto-imports) from `RickAndMortySDK\DTOs\Graphql`. The following sections describe the published Runtime 3 package.
+
 ## Why this SDK
 
 - **Generated from a Postman collection.** The API publishes no OpenAPI document; the generator reads the community Postman collection and infers the models from its saved answers.

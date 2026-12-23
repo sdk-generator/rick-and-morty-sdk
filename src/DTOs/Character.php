@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace RickAndMortySDK\DTO;
+namespace RickAndMortySDK\DTOs;
 
 use \RickAndMortySDK\Collections\Strings;
 use \SDKRuntime\Models\DTO;

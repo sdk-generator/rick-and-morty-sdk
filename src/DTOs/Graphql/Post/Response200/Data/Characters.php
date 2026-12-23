@@ -1,14 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace RickAndMortySDK\DTO;
+namespace RickAndMortySDK\DTOs\Graphql\Post\Response200\Data;
 
 use \RickAndMortySDK\Collections\GraphQlResponse200DataCharactersResults;
+use \RickAndMortySDK\DTOs\Graphql\Post\Response200\Data\Characters\Info;
 use \SDKRuntime\Models\DTO;
 
-final class GraphQlResponse200DataCharacters extends DTO
+final class Characters extends DTO
 {
-    public GraphQlResponse200DataCharactersInfo $info;
+    public Info $info;
 
     public GraphQlResponse200DataCharactersResults $results;
 }

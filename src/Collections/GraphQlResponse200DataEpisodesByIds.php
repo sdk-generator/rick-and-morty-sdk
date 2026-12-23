@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace RickAndMortySDK\Collections;
 
-use \RickAndMortySDK\DTO\Location2;
+use \RickAndMortySDK\DTOs\Location2;
 use \TypedArray\TypedCollection;
 
 final class GraphQlResponse200DataEpisodesByIds extends TypedCollection

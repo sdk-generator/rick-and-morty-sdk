@@ -6,7 +6,8 @@ namespace RickAndMortySDK\Api;
 use \UnexpectedValueException;
 use \RickAndMortySDK\RickAndMortySDK;
 use \RickAndMortySDK\Collections\GetASingleCharacterResponse200List;
-use \RickAndMortySDK\DTO\{Character, GetAllCharactersResponse200};
+use \RickAndMortySDK\DTOs\Character;
+use \RickAndMortySDK\DTOs\Character\Get\Response200;
 use \RickAndMortySDK\Path\IdPath;
 use \RickAndMortySDK\Query\{GetASingleCharacterQuery, GetAllCharactersQuery};
 use \SDKClient\Methods;
@@ -17,13 +18,13 @@ final class CharacterApi extends RickAndMortySDK
     public static function get(
         ?GetAllCharactersQuery $query = null,
         ?Connector $connector = null,
-    ): GetAllCharactersResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/character',
             query: $query,
             auth: [],
-            responses: [200 => GetAllCharactersResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

@@ -6,7 +6,8 @@ namespace RickAndMortySDK\Api;
 use \UnexpectedValueException;
 use \RickAndMortySDK\RickAndMortySDK;
 use \RickAndMortySDK\Collections\GetSingleLocationResponse200List;
-use \RickAndMortySDK\DTO\{GetAllLocationsResponse200, Location};
+use \RickAndMortySDK\DTOs\Location;
+use \RickAndMortySDK\DTOs\Location\Get\Response200;
 use \RickAndMortySDK\Path\LocationIdPath;
 use \RickAndMortySDK\Query\GetAllLocationsQuery;
 use \SDKClient\Methods;
@@ -17,13 +18,13 @@ final class LocationApi extends RickAndMortySDK
     public static function get(
         ?GetAllLocationsQuery $query = null,
         ?Connector $connector = null,
-    ): GetAllLocationsResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/location',
             query: $query,
             auth: [],
-            responses: [200 => GetAllLocationsResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
