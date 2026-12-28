@@ -1,23 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace RickAndMortySDK\DTOs\Graphql;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \stdClass;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'query',
-    ];
-
+    #[Required]
     public string $query;
-    public \stdClass $variables;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'query' => is_string($value) ? $this->query = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public stdClass $variables;
 }

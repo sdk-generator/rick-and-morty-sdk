@@ -1,18 +1,11 @@
 <?php
-
 declare(strict_types=1);
 
 namespace RickAndMortySDK\DTOs;
 
-final class Location2 extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Models\DTO;
+
+final class Location2 extends DTO
 {
     public string $id;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

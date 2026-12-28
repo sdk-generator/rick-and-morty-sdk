@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace RickAndMortySDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\RickAndMortySDK\DTOs\Episode> */
-final class EpisodeArray extends \TypedArray\TypedArray
+use \RickAndMortySDK\DTOs\Episode;
+use \TypedArray\TypedCollection;
+
+final class EpisodeArray extends TypedCollection
 {
-    protected string $expected_type = \RickAndMortySDK\DTOs\Episode::class;
+    protected Episode $type;
 }
