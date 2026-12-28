@@ -4,20 +4,14 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use RickAndMortySDK\Character;
-use RickAndMortySDK\Configuration;
-use RickAndMortySDK\Params\Query\Character\Get as CharacterFilter;
-use RickAndMortySDK\PathParams\Character\ById;
-use RickAndMortySDK\RickAndMortyAPISDK;
+use \RickAndMortySDK\Api\CharacterApi;
+use \RickAndMortySDK\Query\Character\Get as CharacterQuery;
+use \SDKRuntime\Connector;
 
-RickAndMortyAPISDK::configure(new Configuration());
+$connector = new Connector(CharacterApi::SERVERS[0]['url'], http_errors: true);
 
-$filter = new CharacterFilter(name: 'rick', status: 'alive');
-$page = Character::get($filter);
-echo $page->info->count, " living Ricks\n";
+$query = new CharacterQuery(['name' => 'rick', 'status' => 'alive']);
+$page = CharacterApi::get($query, connector: $connector);
 foreach ($page->results as $character) {
-    echo '- ', $character->name, ' (', $character->species, ")\n";
+    echo $character->name, ' (', $character->species, ")\n";
 }
-
-$ids = new ById(id: [1, 183]);
-echo json_encode(Character::getById($ids)), "\n";   // a character, or a list of them
