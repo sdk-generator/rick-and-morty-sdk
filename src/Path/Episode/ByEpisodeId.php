@@ -1,18 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace RickAndMortySDK\Path;
+namespace RickAndMortySDK\Path\Episode;
 
 use \RickAndMortySDK\Collections\Integers;
-use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\UriParams;
 
-final class EpisodeIdPath extends UriParams
+final class ByEpisodeId extends UriParams
 {
     protected const array CSV = [
         'episodeId',
     ];
 
-    #[Required]
     public Integers $episodeId;
 }

@@ -6,7 +6,7 @@ namespace RickAndMortySDK\Collections;
 use \RickAndMortySDK\DTOs\Location2;
 use \TypedArray\TypedCollection;
 
-final class GraphQlResponse200DataEpisodesByIds extends TypedCollection
+final class Location2Array extends TypedCollection
 {
     protected Location2 $type;
 }

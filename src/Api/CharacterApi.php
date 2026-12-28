@@ -5,18 +5,19 @@ namespace RickAndMortySDK\Api;
 
 use \UnexpectedValueException;
 use \RickAndMortySDK\RickAndMortySDK;
-use \RickAndMortySDK\Collections\GetASingleCharacterResponse200List;
+use \RickAndMortySDK\Collections\CharacterArray;
 use \RickAndMortySDK\DTOs\Character;
 use \RickAndMortySDK\DTOs\Character\Get\Response200;
-use \RickAndMortySDK\Path\IdPath;
-use \RickAndMortySDK\Query\{GetASingleCharacterQuery, GetAllCharactersQuery};
+use \RickAndMortySDK\Path\Character\ById;
+use \RickAndMortySDK\Query\Character\Get;
+use \RickAndMortySDK\Query\Character\ById\Get as ByIdGet;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class CharacterApi extends RickAndMortySDK
 {
     public static function get(
-        ?GetAllCharactersQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
     ): Response200 {
         return self::call(
@@ -30,18 +31,18 @@ final class CharacterApi extends RickAndMortySDK
     }
 
     public static function getById(
-        IdPath $path,
-        ?GetASingleCharacterQuery $query = null,
+        ById $path,
+        ?ByIdGet $query = null,
         ?Connector $connector = null,
-    ): Character|GetASingleCharacterResponse200List {
-        /** @var Character|GetASingleCharacterResponse200List $result */
+    ): Character|CharacterArray {
+        /** @var Character|CharacterArray $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/character/{id}',
             path: $path,
             query: $query,
             auth: [],
-            responses: [200 => ['object' => Character::class, 'array' => GetASingleCharacterResponse200List::class]],
+            responses: [200 => ['object' => Character::class, 'array' => CharacterArray::class]],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace RickAndMortySDK\Query;
+namespace RickAndMortySDK\Query\Location;
 
 use \SDKRuntime\Request\QueryParams;
 
-final class GetAllLocationsQuery extends QueryParams
+final class Get extends QueryParams
 {
     public string $dimension;
 

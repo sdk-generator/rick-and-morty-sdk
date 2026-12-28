@@ -6,7 +6,7 @@ namespace RickAndMortySDK\Collections;
 use \RickAndMortySDK\DTOs\Character;
 use \TypedArray\TypedCollection;
 
-final class GetAllCharactersResponse200Results extends TypedCollection
+final class CharacterArray extends TypedCollection
 {
     protected Character $type;
 }

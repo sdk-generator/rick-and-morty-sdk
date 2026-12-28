@@ -5,18 +5,18 @@ namespace RickAndMortySDK\Api;
 
 use \UnexpectedValueException;
 use \RickAndMortySDK\RickAndMortySDK;
-use \RickAndMortySDK\Collections\GetASingleEpisodeResponse200List;
+use \RickAndMortySDK\Collections\EpisodeArray;
 use \RickAndMortySDK\DTOs\Episode;
 use \RickAndMortySDK\DTOs\Episode\Get\Response200;
-use \RickAndMortySDK\Path\EpisodeIdPath;
-use \RickAndMortySDK\Query\GetAllEpisodesQuery;
+use \RickAndMortySDK\Path\Episode\ByEpisodeId;
+use \RickAndMortySDK\Query\Episode\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class EpisodeApi extends RickAndMortySDK
 {
     public static function get(
-        ?GetAllEpisodesQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
     ): Response200 {
         return self::call(
@@ -30,16 +30,16 @@ final class EpisodeApi extends RickAndMortySDK
     }
 
     public static function getByEpisodeId(
-        EpisodeIdPath $path,
+        ByEpisodeId $path,
         ?Connector $connector = null,
-    ): Episode|GetASingleEpisodeResponse200List {
-        /** @var Episode|GetASingleEpisodeResponse200List $result */
+    ): Episode|EpisodeArray {
+        /** @var Episode|EpisodeArray $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/episode/{episodeId}',
             path: $path,
             auth: [],
-            responses: [200 => ['object' => Episode::class, 'array' => GetASingleEpisodeResponse200List::class]],
+            responses: [200 => ['object' => Episode::class, 'array' => EpisodeArray::class]],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

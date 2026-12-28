@@ -1,18 +1,16 @@
 <?php
 declare(strict_types=1);
 
-namespace RickAndMortySDK\Path;
+namespace RickAndMortySDK\Path\Location;
 
 use \RickAndMortySDK\Collections\Integers;
-use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\UriParams;
 
-final class LocationIdPath extends UriParams
+final class ByLocationId extends UriParams
 {
     protected const array CSV = [
         'locationId',
     ];
 
-    #[Required]
     public Integers $locationId;
 }

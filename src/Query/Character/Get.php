@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace RickAndMortySDK\Query;
+namespace RickAndMortySDK\Query\Character;
 
 use \SDKRuntime\Request\QueryParams;
 
-final class GetAllCharactersQuery extends QueryParams
+final class Get extends QueryParams
 {
     public string $gender;
 

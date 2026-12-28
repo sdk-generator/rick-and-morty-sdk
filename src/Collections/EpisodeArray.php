@@ -6,7 +6,7 @@ namespace RickAndMortySDK\Collections;
 use \RickAndMortySDK\DTOs\Episode;
 use \TypedArray\TypedCollection;
 
-final class GetASingleEpisodeResponse200List extends TypedCollection
+final class EpisodeArray extends TypedCollection
 {
     protected Episode $type;
 }
